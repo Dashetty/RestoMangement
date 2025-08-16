@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant & Hotel Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Restaurant & Hotel Management System</h1>
+
+    <!-- Customer Form -->
+    <form id="customerForm" action="insert_customer.php" method="POST">
+        <h2>Customer</h2>
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="number" name="id" placeholder="Customer ID" required>
+        <button type="submit">Add Customer</button>
+    </form>
+
+    <!-- Menu Section -->
+    <form id="menuForm">
+        <h2>Menu</h2>
+        <label>Select Items:</label><br>
+        <input type="checkbox" name="items" value="Burger" data-price="100"> Burger (₹100)<br>
+        <input type="checkbox" name="items" value="Pizza" data-price="150"> Pizza (₹150)<br>
+        <input type="checkbox" name="items" value="Dosa" data-price="80"> Dosa (₹80)<br>
+        <button type="button" onclick="calculateTotal()">Calculate Total</button>
+        <p id="totalPrice">Total Price: ₹0</p>
+    </form>
+
+    <!-- Reservation Form -->
+    <form id="reservationForm" action="insert_reservation.php" method="POST">
+        <h2>Reservation</h2>
+        <input type="number" name="customer_id" placeholder="Customer ID" required>
+        <input type="text" name="name" placeholder="Customer Name" required>
+        <input type="number" name="table_number" placeholder="Table Number" required>
+        <button type="submit">Make Reservation</button>
+    </form>
+
+    <!-- Billing Form -->
+    <form id="billingForm" action="bill.php" method="POST">
+        <h2>Billing</h2>
+        <input type="number" name="order_id" placeholder="Order ID" required>
+        <input type="number" name="total_amount" placeholder="Total Amount" required>
+        <input type="number" step="0.01" name="tax" placeholder="Tax" required>
+        <input type="number" step="0.01" name="discount" placeholder="Discount" required>
+
+        <select name="payment_method" required>
+            <option value="">Select Payment Method</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+            <option value="UPI">UPI</option>
+            <option value="Net Banking">Net Banking</option>
+        </select>
+
+        <select name="payment_status" required>
+            <option value="">Select Payment Status</option>
+            <option value="Paid">Paid</option>
+            <option value="Unpaid">Unpaid</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button type="submit">Generate Bill</button>
+    </form>
+
+    <!-- Staff Form -->
+    <form id="staffForm" action="insert_staff.php" method="POST">
+        <h2>Assign Staff</h2>
+        <input type="text" name="name" placeholder="Name" required>
+        <select name="role" required>
+            <option value="">Select Role</option>
+            <option value="Manager">Manager</option>
+            <option value="Chef">Chef</option>
+            <option value="Waiter">Waiter</option>
+            <option value="Cleaner">Cleaner</option>
+            <option value="Receptionist">Receptionist</option>
+        </select>
+        <input type="text" name="contact_details" placeholder="Contact Details" required>
+        <input type="number" name="salary" placeholder="Salary" required>
+
+        <label for="table_assignment">Assign to Table:</label>
+        <select name="table_assignment" required>
+            <option value="">Select Table</option>
+            <option value="1">Table 1</option>
+            <option value="2">Table 2</option>
+            <option value="3">Table 3</option>
+            <option value="4">Table 4</option>
+        </select>
+
+        <button type="submit">Add Staff</button>
+    </form>
+
+    <script src="script.js"></script>
+</body>
+</html>
